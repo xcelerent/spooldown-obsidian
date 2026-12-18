@@ -57,7 +57,7 @@ const vault = {
 
 describe("Pictures", () => {
 	it("are taken of the panel next to a note", async () => {
-		await browser.resetVault(vault);
+		await browser.getObsidianPage().resetVault(vault);
 		const mobile = await browser.executeObsidian(async ({ app, obsidian }) => {
 			const phone = obsidian.Platform.isMobile;
 			if (phone) (obsidian.Platform as { isIosApp: boolean }).isIosApp = true;

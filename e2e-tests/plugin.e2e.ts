@@ -167,6 +167,8 @@ describe("Spooldown plugin", () => {
 				const { plugins } = (app as unknown as { plugins: { plugins: Record<string, { loadData(): Promise<{ warnOnEdit?: boolean } | null> }> } }).plugins;
 				return (await plugins["spooldown"]?.loadData())?.warnOnEdit;
 			});
+		await $(".notice").click(); // the reminder from the test above can cover the toggle
+		await browser.waitUntil(async () => (await texts(".notice")).length === 0);
 		await settingsTab(true);
 		const toggle = $(".vertical-tab-content .checkbox-container");
 		await expect(toggle).toBeDisplayed();
@@ -176,7 +178,6 @@ describe("Spooldown plugin", () => {
 		await settingsTab(false);
 
 		await reloadPluginOn(false); // forgets which files it has warned about
-		await browser.waitUntil(async () => (await texts(".notice")).length === 0, { timeout: 15000 });
 		await openFile("Spooldown/topics/Kitchen renovation.md");
 		await browser.executeObsidian(({ app }) => app.workspace.activeEditor?.editor?.focus());
 		await browser.keys("z");
