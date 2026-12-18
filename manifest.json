@@ -1,0 +1,10 @@
+{
+	"id": "spooldown",
+	"name": "Spooldown",
+	"version": "0.1.0",
+	"minAppVersion": "1.8.7",
+	"description": "Record in the Spooldown app, open its notes there, and see your voice notes' topics and open to-dos in one panel.",
+	"author": "Xcelerent Pty Ltd",
+	"authorUrl": "https://spooldown.app",
+	"isDesktopOnly": false
+}
