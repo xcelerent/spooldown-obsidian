@@ -70,7 +70,7 @@ describe("Spooldown plugin", () => {
 
 	it("lists to-dos, topics and notes, without copies, samples and other files", async () => {
 		await browser.executeObsidianCommand("spooldown:open-panel");
-		await expect($(".spooldown-panel .spooldown-row")).toBeDisplayed();
+		await expect($(".spooldown-panel ul:first-of-type > li:first-child > button")).toBeDisplayed();
 		const lists = await $$(".spooldown-panel .spooldown-list").map((list) => list.$$(".spooldown-row-title").map((row) => row.getText()));
 		expect(lists).toEqual([
 			["Sign the quote", "Zug buchen", "Choose the tiles", "Ask about the skip"],
@@ -83,7 +83,7 @@ describe("Spooldown plugin", () => {
 	});
 
 	it("opens the note at the to-do", async () => {
-		await $(".spooldown-panel .spooldown-row").click();
+		await $(".spooldown-panel ul:first-of-type > li:first-child > button").click();
 		await browser.waitUntil(() => browser.executeObsidian(({ app }) => app.workspace.getActiveFile()?.basename === "2026-12-17 0915 Kitchen quote"));
 	});
 
@@ -96,10 +96,10 @@ describe("Spooldown plugin", () => {
 			}, path, from, to);
 		await write("- [ ] Ask about the skip", "- [x] Ask about the skip");
 		await browser.executeObsidianCommand("spooldown:open-panel");
-		await browser.waitUntil(async () => (await $(".spooldown-panel .spooldown-count").getText()) === "3");
+		await browser.waitUntil(async () => (await $(".spooldown-panel h4:first-of-type .spooldown-count").getText()) === "3");
 		expect(await texts(".notice")).toEqual([]);
 		await write("- [x] Ask about the skip", "- [ ] Ask about the skip");
-		await browser.waitUntil(async () => (await $(".spooldown-panel .spooldown-count").getText()) === "4");
+		await browser.waitUntil(async () => (await $(".spooldown-panel h4:first-of-type .spooldown-count").getText()) === "4");
 	});
 
 	it("changed no file", async () => {
