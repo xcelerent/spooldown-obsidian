@@ -84,7 +84,7 @@ describe("Spooldown plugin", () => {
 			["Kitchen renovation"],
 			["Reise planen", "Kitchen quote", "From Mem"],
 		]);
-		expect((await texts(".spooldown-panel .is-overdue .spooldown-row-details"))[0]).toBe("Overdue 2026-01-05 · Tao · Kitchen quote");
+		expect((await texts(".spooldown-panel .is-overdue .spooldown-row-details"))[0]).toBe("Overdue 2026-01-05 · Sam · Kitchen quote");
 		expect(await $(".spooldown-record").isExisting()).toBe(false);
 		await browser.saveScreenshot(`artifacts/${name}-panel.png`);
 	});

@@ -20,6 +20,13 @@ The plugin never changes your files. To-dos are shown, not ticked: tick them off
 
 [How to set this up](https://spooldown.app/obsidian-voice-notes/)
 
+## Install the test version
+
+The plugin isn't in Obsidian's plugin directory yet. Until then, the [BRAT](https://github.com/TfTHacker/obsidian42-brat)
+plugin can install it: run "Add a beta plugin for testing" and enter `xcelerent/spooldown-obsidian`. Or download `main.js`,
+`manifest.json` and `styles.css` from the [releases](https://github.com/xcelerent/spooldown-obsidian/releases) into
+`.obsidian/plugins/spooldown/` in your vault, and turn the plugin on in Obsidian's settings.
+
 ## Good to know
 
 - **Payment:** the plugin is free, and so are the notes in the app. Saving straight into a vault folder needs Spooldown Pro,
