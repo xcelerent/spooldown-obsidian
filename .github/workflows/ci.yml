@@ -52,7 +52,7 @@ jobs:
       - name: Run the tests
         run: |
           export DISPLAY=:99
-          Xvfb :99 -screen 0 1280x1024x24 &
+          Xvfb :99 -screen 0 1206x840x24 & # less the window frame: 1200x800, the size of a listing screenshot
           sleep 1
           herbstluftwm &
           npm run test:e2e

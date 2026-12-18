@@ -78,5 +78,5 @@ it("has every to-do heading the app uses", () => {
 });
 
 it("the test vault is there", () => {
-	expect(readdirSync("e2e/vault/Spooldown/notes/2026/12")).toHaveLength(5);
+	expect(readdirSync("e2e-tests/vault/Spooldown/notes/2026/12")).toHaveLength(5);
 });

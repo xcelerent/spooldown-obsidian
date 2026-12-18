@@ -1,5 +1,5 @@
 import { EditorView } from "@codemirror/view";
-import { Notice, Platform, Plugin, PluginSettingTab, Setting, TFile, debounce, editorInfoField, type App } from "obsidian";
+import { Notice, Platform, Plugin, PluginSettingTab, Setting, TFile, debounce, editorInfoField, type App, type SettingDefinitionItem } from "obsidian";
 import { appLink, readSpooldownFile, recordLink, type SpooldownFile } from "./files";
 import { PANEL_VIEW, SpooldownPanel } from "./panel";
 
@@ -109,16 +109,27 @@ export default class SpooldownPlugin extends Plugin {
 	}
 }
 
+const WARN_SETTING = {
+	name: "Warn when I edit a Spooldown file",
+	desc: "Shows a reminder, once per file until you restart Obsidian, that changes made here don't go back to the app.",
+};
+
 class SpooldownSettingTab extends PluginSettingTab {
 	constructor(app: App, private readonly plugin: SpooldownPlugin) {
 		super(app, plugin);
 	}
 
+	/** Obsidian 1.13 and later: it draws and saves the setting itself, and finds it in the settings search. */
+	getSettingDefinitions(): SettingDefinitionItem<keyof SpooldownSettings>[] {
+		return [{ ...WARN_SETTING, control: { type: "toggle", key: "warnOnEdit" } }];
+	}
+
+	/** Obsidian before 1.13. */
 	display(): void {
 		this.containerEl.empty();
 		new Setting(this.containerEl)
-			.setName("Warn when I edit a Spooldown file")
-			.setDesc("Shows a reminder, once per file until you restart Obsidian, that changes made here don't go back to the app.")
+			.setName(WARN_SETTING.name)
+			.setDesc(WARN_SETTING.desc)
 			.addToggle((toggle) =>
 				toggle.setValue(this.plugin.settings.warnOnEdit).onChange(async (value) => {
 					this.plugin.settings.warnOnEdit = value;

@@ -1,12 +1,12 @@
 import * as path from "node:path";
 
-const vault = "e2e/vault";
+const vault = "e2e-tests/vault";
 const obsidian = (extra: object) => ({ installerVersion: "latest", plugins: ["."], vault, ...extra });
 
 export const config: WebdriverIO.Config = {
 	runner: "local",
 	framework: "mocha",
-	specs: ["./e2e/**/*.e2e.ts"],
+	specs: ["./e2e-tests/**/*.e2e.ts"],
 	maxInstances: 1,
 	capabilities: [
 		{ browserName: "obsidian", browserVersion: "latest", "wdio:obsidianOptions": obsidian({}) },
@@ -15,7 +15,7 @@ export const config: WebdriverIO.Config = {
 			browserName: "obsidian",
 			browserVersion: "latest",
 			"wdio:obsidianOptions": obsidian({ emulateMobile: true }),
-			"goog:chromeOptions": { mobileEmulation: { deviceMetrics: { width: 390, height: 844 } } },
+			"goog:chromeOptions": { mobileEmulation: { deviceMetrics: { width: 450, height: 800, pixelRatio: 2 } } },
 		},
 	],
 	services: ["obsidian"],

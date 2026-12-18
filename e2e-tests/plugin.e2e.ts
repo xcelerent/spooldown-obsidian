@@ -59,9 +59,9 @@ describe("Spooldown plugin", () => {
 	});
 
 	it("starts with the test vault as it is on disk", () => {
-		const onDisk = readdirSync("e2e/vault", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".md"));
+		const onDisk = readdirSync("e2e-tests/vault", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".md"));
 		expect(Object.keys(original)).toHaveLength(onDisk.length);
-		for (const file of onDisk) expect(original[file.replaceAll("\\", "/")]).toBe(readFileSync(join("e2e/vault", file), "utf8"));
+		for (const file of onDisk) expect(original[file.replaceAll("\\", "/")]).toBe(readFileSync(join("e2e-tests/vault", file), "utf8"));
 	});
 
 	it("offers no app links where there is no app", async () => {
@@ -152,5 +152,35 @@ describe("Spooldown plugin", () => {
 		await browser.keys("y");
 		await browser.pause(300);
 		expect(await texts(".notice")).toHaveLength(1);
+	});
+
+	it("keeps the warning off when it is turned off in the settings", async () => {
+		const settingsTab = (open: boolean) =>
+			browser.executeObsidian(({ app }, show) => {
+				const { setting } = app as unknown as { setting: { open(): void; openTabById(id: string): void; close(): void } };
+				if (!show) return setting.close();
+				setting.open();
+				setting.openTabById("spooldown");
+			}, open);
+		const saved = () =>
+			browser.executeObsidian(async ({ app }) => {
+				const { plugins } = (app as unknown as { plugins: { plugins: Record<string, { loadData(): Promise<{ warnOnEdit?: boolean } | null> }> } }).plugins;
+				return (await plugins["spooldown"]?.loadData())?.warnOnEdit;
+			});
+		await settingsTab(true);
+		const toggle = $(".vertical-tab-content .checkbox-container");
+		await expect(toggle).toBeDisplayed();
+		expect(await toggle.getAttribute("class")).toContain("is-enabled");
+		await toggle.click();
+		await browser.waitUntil(async () => (await saved()) === false);
+		await settingsTab(false);
+
+		await reloadPluginOn(false); // forgets which files it has warned about
+		await browser.waitUntil(async () => (await texts(".notice")).length === 0, { timeout: 15000 });
+		await openFile("Spooldown/topics/Kitchen renovation.md");
+		await browser.executeObsidian(({ app }) => app.workspace.activeEditor?.editor?.focus());
+		await browser.keys("z");
+		await browser.pause(300);
+		expect(await texts(".notice")).toEqual([]);
 	});
 });
