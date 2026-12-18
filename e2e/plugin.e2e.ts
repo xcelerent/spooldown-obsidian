@@ -71,13 +71,14 @@ describe("Spooldown plugin", () => {
 	it("lists to-dos, topics and notes, without copies, samples and other files", async () => {
 		await browser.executeObsidianCommand("spooldown:open-panel");
 		await expect($(".spooldown-panel ul:first-of-type > li:first-child > button")).toBeDisplayed();
+		await browser.pause(800); // the sidebar slides in
 		const lists = await $$(".spooldown-panel .spooldown-list").map((list) => list.$$(".spooldown-row-title").map((row) => row.getText()));
 		expect(lists).toEqual([
 			["Sign the quote", "Zug buchen", "Choose the tiles", "Ask about the skip"],
 			["Kitchen renovation"],
 			["Reise planen", "Kitchen quote", "From Mem"],
 		]);
-		expect((await texts(".spooldown-panel .is-overdue .spooldown-row-details"))[0]).toBe("Overdue 2026-12-18 · Tao · Kitchen quote");
+		expect((await texts(".spooldown-panel .is-overdue .spooldown-row-details"))[0]).toBe("Overdue 2026-01-05 · Tao · Kitchen quote");
 		expect(await $(".spooldown-record").isExisting()).toBe(false);
 		await browser.saveScreenshot(`artifacts/${name}-panel.png`);
 	});
@@ -121,6 +122,7 @@ describe("Spooldown plugin", () => {
 		]);
 		await browser.executeObsidianCommand("spooldown:open-panel");
 		await expect($(".spooldown-record")).toBeDisplayed();
+		await browser.pause(800);
 		await browser.saveScreenshot(`artifacts/${name}-ios-panel.png`);
 		await openFile("Shopping.md");
 		const offered = await browser.executeObsidian(({ app }) =>
