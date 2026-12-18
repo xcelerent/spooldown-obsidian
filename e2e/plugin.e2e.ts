@@ -54,6 +54,10 @@ describe("Spooldown plugin", () => {
 		mkdirSync("artifacts", { recursive: true });
 	});
 
+	afterEach(async function () {
+		if (this.currentTest?.state === "failed") await browser.saveScreenshot(`artifacts/${name}-failed-${this.currentTest.title.slice(0, 20)}.png`);
+	});
+
 	it("starts with the test vault as it is on disk", () => {
 		const onDisk = readdirSync("e2e/vault", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".md"));
 		expect(Object.keys(original)).toHaveLength(onDisk.length);
@@ -136,8 +140,7 @@ describe("Spooldown plugin", () => {
 		await browser.pause(300);
 		expect(await texts(".notice")).toEqual([]);
 		await type("Spooldown/topics/Kitchen renovation.md");
-		await expect($(".notice")).toBeDisplayed();
-		expect((await texts(".notice"))[0]).toContain("don't go back to Spooldown");
+		await browser.waitUntil(async () => (await texts(".notice"))[0]?.includes("don't go back to Spooldown"));
 		await browser.keys("y");
 		await browser.pause(300);
 		expect(await texts(".notice")).toHaveLength(1);

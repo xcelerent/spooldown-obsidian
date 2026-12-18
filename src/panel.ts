@@ -12,10 +12,11 @@ interface Contents {
 	notes: SpooldownFile[];
 }
 
+/** Method names must not clash with the ones Obsidian keeps on every view, such as `open`: they are not in its types. */
 export class SpooldownPanel extends ItemView {
 	private todosShown = MORE;
 	private topicsShown = MORE;
-	private loading = 0;
+	private refreshRun = 0;
 
 	constructor(leaf: WorkspaceLeaf, private readonly plugin: SpooldownPlugin) {
 		super(leaf);
@@ -40,12 +41,12 @@ export class SpooldownPanel extends ItemView {
 
 	/** Reads the vault again and draws the panel. A newer refresh overtakes one that is still reading. */
 	async refresh(): Promise<void> {
-		const run = ++this.loading;
-		const contents = await this.read();
-		if (run === this.loading) this.draw(contents);
+		const run = ++this.refreshRun;
+		const contents = await this.readVault();
+		if (run === this.refreshRun) this.drawContents(contents);
 	}
 
-	private async read(): Promise<Contents> {
+	private async readVault(): Promise<Contents> {
 		const files = uniqueById(this.plugin.spooldownFiles());
 		const notes = files.filter((file) => file.kind === "note").sort((a, b) => b.created - a.created);
 		const topics = files.filter((file) => file.kind === "topic").sort((a, b) => b.updated - a.updated);
@@ -60,7 +61,7 @@ export class SpooldownPanel extends ItemView {
 		return { todos: sortTodos(todos), topics, notes };
 	}
 
-	private draw({ todos, topics, notes }: Contents): void {
+	private drawContents({ todos, topics, notes }: Contents): void {
 		const root = this.contentEl;
 		const scroll = root.scrollTop;
 		root.empty();
@@ -128,7 +129,7 @@ export class SpooldownPanel extends ItemView {
 		button.createSpan({ cls: "spooldown-row-title", text: title });
 		if (details) button.createSpan({ cls: "spooldown-row-details", text: details });
 		button.addEventListener("click", (event) => {
-			void this.open(file, line, event);
+			void this.openSource(file, line, event);
 		});
 		return button;
 	}
@@ -142,7 +143,7 @@ export class SpooldownPanel extends ItemView {
 		});
 	}
 
-	private async open(target: SpooldownFile, line: number | undefined, event: MouseEvent): Promise<void> {
+	private async openSource(target: SpooldownFile, line: number | undefined, event: MouseEvent): Promise<void> {
 		const file = this.app.vault.getFileByPath(target.path);
 		if (!file) return this.refresh();
 		const leaf = this.app.workspace.getLeaf(Keymap.isModEvent(event));
