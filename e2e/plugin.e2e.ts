@@ -44,11 +44,11 @@ const openFile = (path: string) =>
 	}, path);
 
 describe("Spooldown plugin", () => {
-	let before: Record<string, string>;
+	let original: Record<string, string>;
 	let name = "";
 
 	before(async () => {
-		before = await vaultNow();
+		original = await vaultNow();
 		const { mobile, version } = await browser.executeObsidian(({ obsidian }) => ({ mobile: obsidian.Platform.isMobile, version: obsidian.apiVersion }));
 		name = `${mobile ? "mobile" : "desktop"}-${version}`;
 		mkdirSync("artifacts", { recursive: true });
@@ -56,8 +56,8 @@ describe("Spooldown plugin", () => {
 
 	it("starts with the test vault as it is on disk", () => {
 		const onDisk = readdirSync("e2e/vault", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".md"));
-		expect(Object.keys(before)).toHaveLength(onDisk.length);
-		for (const file of onDisk) expect(before[file.replaceAll("\\", "/")]).toBe(readFileSync(join("e2e/vault", file), "utf8"));
+		expect(Object.keys(original)).toHaveLength(onDisk.length);
+		for (const file of onDisk) expect(original[file.replaceAll("\\", "/")]).toBe(readFileSync(join("e2e/vault", file), "utf8"));
 	});
 
 	it("offers no app links where there is no app", async () => {
@@ -99,7 +99,7 @@ describe("Spooldown plugin", () => {
 	});
 
 	it("changed no file", async () => {
-		expect(await vaultNow()).toEqual(before);
+		expect(await vaultNow()).toEqual(original);
 	});
 
 	it("opens the right app links on iPhone and iPad", async () => {
