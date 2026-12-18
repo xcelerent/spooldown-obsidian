@@ -72,7 +72,13 @@ describe("Spooldown plugin", () => {
 		await browser.executeObsidianCommand("spooldown:open-panel");
 		await expect($(".spooldown-panel ul:first-of-type > li:first-child > button")).toBeDisplayed();
 		await browser.pause(800); // the sidebar slides in
-		const lists = await $$(".spooldown-panel .spooldown-list").map((list) => list.$$(".spooldown-row-title").map((row) => row.getText()));
+		// Text counts only once it is visible, and the first time Obsidian opens the sidebar that can take a while.
+		let lists: string[][] = [];
+		const read = async () => {
+			lists = await $$(".spooldown-panel .spooldown-list").map((list) => list.$$(".spooldown-row-title").map((row) => row.getText()));
+			return lists.flat().every((title) => title !== "");
+		};
+		await browser.waitUntil(read, { timeout: 15000 }).catch(() => undefined);
 		expect(lists).toEqual([
 			["Sign the quote", "Zug buchen", "Choose the tiles", "Ask about the skip"],
 			["Kitchen renovation"],
