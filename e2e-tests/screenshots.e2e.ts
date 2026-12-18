@@ -57,7 +57,15 @@ const vault = {
 
 describe("Pictures", () => {
 	it("are taken of the panel next to a note", async () => {
-		await browser.getObsidianPage().resetVault(vault);
+		// The vault is the test run's own copy. Its settings folder isn't among the root's children, so the plugin stays.
+		await browser.executeObsidian(async ({ app }, files) => {
+			for (const child of [...app.vault.getRoot().children]) await app.vault.delete(child, true);
+			for (const [path, text] of Object.entries(files)) {
+				const folder = path.slice(0, path.lastIndexOf("/"));
+				if (!app.vault.getFolderByPath(folder)) await app.vault.createFolder(folder);
+				await app.vault.create(path, text);
+			}
+		}, vault);
 		const mobile = await browser.executeObsidian(async ({ app, obsidian }) => {
 			const phone = obsidian.Platform.isMobile;
 			if (phone) (obsidian.Platform as { isIosApp: boolean }).isIosApp = true;

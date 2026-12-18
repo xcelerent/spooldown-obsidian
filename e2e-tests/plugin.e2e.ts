@@ -172,6 +172,7 @@ describe("Spooldown plugin", () => {
 		await settingsTab(true);
 		const toggle = $(".vertical-tab-content .checkbox-container");
 		await expect(toggle).toBeDisplayed();
+		await browser.pause(800); // on a phone the settings slide in
 		expect(await toggle.getAttribute("class")).toContain("is-enabled");
 		await toggle.click();
 		await browser.waitUntil(async () => (await saved()) === false);
