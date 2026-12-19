@@ -49,7 +49,7 @@ npm run lint && npm test && npm run build
 npm run test:e2e    # runs the plugin in the real Obsidian app (downloads it into .obsidian-cache)
 ```
 
-Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: see [SECURITY.md](SECURITY.md).
 
 Questions and bugs: support@spooldown.app
 
