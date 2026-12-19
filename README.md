@@ -24,9 +24,8 @@ The plugin never changes your files. To-dos are shown, not ticked: tick them off
 
 ## Install
 
-In Obsidian, open Settings → Community plugins → Browse, search for "Spooldown", then install it and turn it on. If it isn't
-listed there yet, the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin can install it: run "Add a beta plugin for
-testing" and enter `xcelerent/spooldown-obsidian`.
+In Obsidian, open Settings → Community plugins → Browse, search for "Spooldown", then install it and turn it on. It's
+[listed in Obsidian's plugin directory](https://community.obsidian.md/plugins/spooldown).
 
 To open the panel, select the sound wave icon in the ribbon or run the command "Spooldown: Open panel".
 
@@ -49,6 +48,8 @@ npm ci
 npm run lint && npm test && npm run build
 npm run test:e2e    # runs the plugin in the real Obsidian app (downloads it into .obsidian-cache)
 ```
+
+Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Questions and bugs: support@spooldown.app
 
