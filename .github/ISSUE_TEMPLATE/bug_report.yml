@@ -1,0 +1,71 @@
+name: Bug report
+description: Something in the plugin doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please don't paste the contents of your private notes. If a note helps to show the
+        problem, a small made-up example is enough.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Spooldown panel
+        2. Select …
+        3. See …
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      description: Settings → Community plugins, next to Spooldown.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: obsidian-version
+    attributes:
+      label: Obsidian version
+      description: Settings → General.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - iPhone
+        - iPad
+        - Android
+    validations:
+      required: true
+  - type: dropdown
+    id: app-installed
+    attributes:
+      label: Is the Spooldown app installed on this device?
+      options:
+        - "Yes"
+        - "No"
+        - Not applicable
+    validations:
+      required: false
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything else
+      description: Screenshots, error messages from the developer console, or anything else that helps.
+    validations:
+      required: false
