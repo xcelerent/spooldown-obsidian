@@ -11,6 +11,8 @@ connects those notes to the app and shows what's in them.
 
 The plugin never changes your files. To-dos are shown, not ticked: tick them off in Spooldown.
 
+![The Spooldown panel next to a note in Obsidian: four open to-dos, three topics and the recent notes](docs/panel-desktop.png)
+
 ## What you need
 
 - The Spooldown app (iOS 26 or later), for new notes and for the app links. The app is a separate product.
@@ -20,12 +22,13 @@ The plugin never changes your files. To-dos are shown, not ticked: tick them off
 
 [How to set this up](https://spooldown.app/obsidian-voice-notes/)
 
-## Install the test version
+## Install
 
-The plugin isn't in Obsidian's plugin directory yet. Until then, the [BRAT](https://github.com/TfTHacker/obsidian42-brat)
-plugin can install it: run "Add a beta plugin for testing" and enter `xcelerent/spooldown-obsidian`. Or download `main.js`,
-`manifest.json` and `styles.css` from the [releases](https://github.com/xcelerent/spooldown-obsidian/releases) into
-`.obsidian/plugins/spooldown/` in your vault, and turn the plugin on in Obsidian's settings.
+In Obsidian, open Settings → Community plugins → Browse, search for "Spooldown", then install it and turn it on. If it isn't
+listed there yet, the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin can install it: run "Add a beta plugin for
+testing" and enter `xcelerent/spooldown-obsidian`.
+
+To open the panel, select the sound wave icon in the ribbon or run the command "Spooldown: Open panel".
 
 ## Good to know
 
