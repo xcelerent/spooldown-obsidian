@@ -45,10 +45,10 @@ schema: "spooldown.topic/v1"
 });
 const vault = {
 	...note(1, "2026-12-14T08:10", "Garden plan", "Garden", "Raised beds along the south fence.", ["Measure the south fence"]),
-	...note(2, "2026-12-16T17:40", "Call with the school", "School fair", "Our class runs the book stall.", ["Ask three parents to help (due 2099-03-02)"]),
+	...note(2, "2026-12-16T17:40", "Call with the school", "School fair", "Our class runs the book stall.", ["Ask three parents to help (due 2027-03-02)"]),
 	...note(3, "2026-12-18T09:15", "Kitchen quote", "Kitchen renovation", "Ana's quote is in, and the work starts in March.", [
-		"Sign the quote — **Sam** (due 2099-01-15)",
-		"Choose the tiles (due 2099-01-31)",
+		"Sign the quote — **Sam** (due 2027-01-15)",
+		"Choose the tiles (due 2027-01-31)",
 	]),
 	...topic(1, "Garden", "Two raised beds, planted in spring."),
 	...topic(2, "School fair", "Book stall on 14 March."),
@@ -73,11 +73,15 @@ describe("Pictures", () => {
 				plugins: Record<"disablePlugin" | "enablePlugin", (id: string) => Promise<void>>;
 				internalPlugins: { getPluginById(id: string): { disable(): void } | null };
 			};
-			for (const id of ["sync", "backlink", "outgoing-link", "tag-pane", "outline", "properties", "word-count"]) internals.internalPlugins.getPluginById(id)?.disable();
 			await internals.plugins.disablePlugin("spooldown");
 			await internals.plugins.enablePlugin("spooldown");
 			const file = app.vault.getFileByPath("Spooldown/notes/2026/12/2026-12-18 0915 Kitchen quote.md");
 			if (!file) throw new Error("no sample note");
+			const { setConfig } = app.vault as unknown as { setConfig(key: string, value: unknown): void };
+			setConfig.call(app.vault, "propertiesInDocument", "hidden");
+			setConfig.call(app.vault, "showInlineTitle", false);
+			for (const type of ["backlink", "outgoing-link", "tag", "outline", "all-properties", "file-properties", "footnotes"]) app.workspace.detachLeavesOfType(type);
+			for (const id of ["sync", "backlink", "outgoing-link", "tag-pane", "outline", "properties"]) internals.internalPlugins.getPluginById(id)?.disable();
 			await app.workspace.getLeaf(false).openFile(file, { state: { mode: "preview" } });
 			app.workspace.leftSplit.collapse();
 			return phone;
