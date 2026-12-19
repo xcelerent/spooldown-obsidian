@@ -8,6 +8,12 @@ updates:
       dev-dependencies:
         dependency-type: development
     open-pull-requests-limit: 3
+    ignore:
+      # Obsidian pins exact CodeMirror versions; these move when `obsidian` does.
+      - dependency-name: "@codemirror/*"
+      # Major versions (TypeScript, ESLint, @types/node...) are upgraded by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
