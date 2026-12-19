@@ -1,0 +1,22 @@
+name: Feature request
+description: An idea for the plugin.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The plugin never changes files in your vault and makes no network requests. Ideas that need either are
+        discussed in the issue first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you'd like
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What would it help you do?
+    validations:
+      required: true

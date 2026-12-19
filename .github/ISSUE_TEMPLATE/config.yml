@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions about the Spooldown app
+    url: https://spooldown.app/support/
+    about: Help with recording, notes and Spooldown Pro in the iPhone and iPad app.
+  - name: Email support
+    url: mailto:support@spooldown.app
+    about: Questions about the plugin, or anything you'd rather not post in public.
