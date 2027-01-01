@@ -20,6 +20,14 @@ npm run test:e2e
 It tests the latest Obsidian, the earliest version the plugin supports (`minAppVersion` in `manifest.json`) and a phone
 layout. CI runs the same checks on every pull request.
 
+## Version overrides
+
+`overrides` in `package.json` moves a few packages inside the build and test tools past known security notices. None of
+them is part of the plugin. Remove an entry once the tool that needs it asks for a fixed version by itself.
+
+`domutils` is not there on purpose: version 4, the first with a fix, breaks `cheerio` 1.2.0, which WebdriverIO uses to read
+a page's HTML. It can move when `cheerio` supports it.
+
 ## Ground rules
 
 - The plugin never changes files in the vault and makes no network requests. Pull requests that add either won't be

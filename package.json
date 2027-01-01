@@ -32,5 +32,13 @@
 		"vitest": "^5.1.2",
 		"wdio-obsidian-reporter": "^3.5.0",
 		"wdio-obsidian-service": "^3.5.0"
+	},
+	"overrides": {
+		"glob": "^15.0.16",
+		"minimatch@^9.0.5": "^11.0.25",
+		"minimatch@^10.2.2": "^11.0.25",
+		"tar": "^8.2.1",
+		"parse5": "^8.1.1",
+		"css-what": "^8.1.0"
 	}
 }
